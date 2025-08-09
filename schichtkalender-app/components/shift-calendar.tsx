@@ -17,12 +17,12 @@ export function ShiftCalendar() {
   const [shifts, setShifts] = useState<ShiftData[]>([]);
   const [showSettings, setShowSettings] = useState(false);
   const [salarySettings, setSalarySettings] = useState<SalarySettings>({
-    baseWage: 3150, // Beispiel: 3150 Euro Monatsgehalt
+    baseWage: 3200,
     paymentType: 'monthly',
-    monthlyHours: 160, // 40h/Woche × 4 Wochen = 160h/Monat
+    monthlyHours: 173.33, // 40h/Woche (Durchschnitt)
     leistungsentgeld: {
       enabled: false,
-      percentage: 10 // 10% vom Grundgehalt als Beispiel
+      percentage: 10
     },
     shiftBonuses: {
       frueh: 0,
@@ -42,25 +42,23 @@ export function ShiftCalendar() {
     },
     specialPayments: {
       weihnachtsgeld: {
-        enabled: true,
-        percentage: 50, // 50% des Monatsgehalts als Beispiel
-        month: 12 // Dezember
+        enabled: false,
+        percentage: 50,
+        month: 12
       },
       urlaubsgeld: {
-        enabled: true,
-        percentage: 30, // 30% des Monatsgehalts als Beispiel
-        month: 6 // Juni
+        enabled: false,
+        percentage: 30,
+        month: 6
       }
     },
     taxSettings: {
       taxClass: 1,
       churchTax: false,
-      childAllowance: 0,
-      solidarityTax: true,
       hasChildren: false,
       bundesland: 'thueringen'
     },
-    showNetCalculation: false
+    showNetCalculation: true // Default to true so user sees the disclaimer
   });
 
   console.log('ShiftCalendar initialized with:', { currentDate, shifts: shifts.length });

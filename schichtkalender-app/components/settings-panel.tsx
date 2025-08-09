@@ -69,18 +69,25 @@ export function SettingsPanel({ settings, onSettingsChange, onClose }: SettingsP
         className="w-full max-w-2xl max-h-[90vh] overflow-y-auto"
       >
         <Card className="p-6 bg-white border border-slate-200 shadow-2xl">
-          <div className="flex justify-between items-center mb-6">
-            <motion.div 
+          <div className="flex justify-between items-start mb-6">
+            <motion.div
               initial={{ x: -10, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
-              className="flex items-center gap-3"
+              className="flex-grow"
             >
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center">
-                <Settings className="w-4 h-4 text-white" />
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center flex-shrink-0">
+                  <Settings className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold text-slate-800">Gehalts- und Steuereinstellungen</h2>
+                  <p className="text-sm text-slate-500 mt-1">
+                    Passen Sie hier Ihr Gehalt, Boni und steuerliche Merkmale an, um eine genaue Berechnung zu erhalten.
+                  </p>
+                </div>
               </div>
-              <h2 className="text-xl font-bold text-slate-800">⚙️ Einstellungen</h2>
             </motion.div>
-            <Button variant="ghost" size="sm" onClick={onClose} className="text-slate-600 hover:text-slate-800 hover:bg-slate-100">
+            <Button variant="ghost" size="sm" onClick={onClose} className="text-slate-600 hover:text-slate-800 hover:bg-slate-100 flex-shrink-0 ml-4">
               <X className="w-4 h-4" />
             </Button>
           </div>
@@ -568,17 +575,6 @@ export function SettingsPanel({ settings, onSettingsChange, onClose }: SettingsP
                   </Select>
                 </div>
 
-                <div className="space-y-3">
-                  <Label htmlFor="childAllowance" className="text-sm font-bold text-slate-700">Kinderfreibetrag</Label>
-                  <Input
-                    id="childAllowance"
-                    type="number"
-                    step="0.5"
-                    value={settings.taxSettings.childAllowance}
-                    onChange={(e) => updateTaxSettings({ childAllowance: parseFloat(e.target.value) || 0 })}
-                    className="text-right font-bold border-2 border-green-200 focus:border-green-400"
-                  />
-                </div>
               </div>
 
               {/* Bundesland Selection */}
@@ -635,14 +631,6 @@ export function SettingsPanel({ settings, onSettingsChange, onClose }: SettingsP
                   <Label htmlFor="churchTax" className="text-sm font-bold text-slate-700">⛪ Kirchensteuer ({settings.taxSettings.bundesland === 'bayern' || settings.taxSettings.bundesland === 'baden-wuerttemberg' ? '8%' : '9%'})</Label>
                 </div>
 
-                <div className="flex items-center space-x-3">
-                  <Switch
-                    id="solidarityTax"
-                    checked={settings.taxSettings.solidarityTax}
-                    onCheckedChange={(checked) => updateTaxSettings({ solidarityTax: checked })}
-                  />
-                  <Label htmlFor="solidarityTax" className="text-sm font-bold text-slate-700">🤝 Solidaritätszuschlag</Label>
-                </div>
 
                 <div className="flex items-center space-x-3">
                   <Switch
